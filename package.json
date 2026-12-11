@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "mean-enterprise-app",
   "private": true,
   "workspaces": [
@@ -6,8 +6,21 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:client": "npm --workspace=apps/client start",
-    "dev:server": "npm --workspace=apps/server run dev",
-    "build:shared": "npm --workspace=packages/shared run build"
+    "dev:client": "npm run build:shared && npm --workspace=apps/client run start",
+    "dev:server": "npm run build:shared && npm --workspace=apps/server run dev",
+    "build:shared": "npm --workspace=packages/shared run build",
+    "build:server": "npm --workspace=apps/server run build",
+    "build:client": "npm --workspace=apps/client run build",
+    "build:all": "npm run build:shared && npm run build:server && npm run build:client",
+    "dev": "npm run build:shared && concurrently -n SHARED,SERVER,CLIENT -c yellow,green,cyan \"npm --workspace=packages/shared run build:watch\" \"npm --workspace=apps/server run dev\" \"npm --workspace=apps/client run start\""
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
